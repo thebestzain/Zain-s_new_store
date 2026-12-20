@@ -3,40 +3,47 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KROZ | Men's Accessories</title>
-<meta name="description" content="Discover premium men's wallets, watches and accessories at KROZ.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KROZ | Premium Men's Accessories</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#faf9f6;color:#171717}
-header{background:#111;color:white;padding:22px 7%;display:flex;justify-content:space-between;align-items:center}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#faf9f6;color:#171717}
+header{background:#111;color:white;padding:20px 7%;display:flex;justify-content:space-between;align-items:center}
 .logo{font-size:29px;font-weight:900;letter-spacing:4px}
-nav a{color:white;text-decoration:none;margin-left:22px;font-size:13px}
-.hero{background:#171717;color:white;padding:90px 8%;text-align:center}
-.hero p{color:#c6a66b;letter-spacing:4px;font-size:12px;margin-bottom:20px}
-.hero h1{font-size:clamp(38px,7vw,70px);margin-bottom:20px}
-.hero h3{font-weight:normal;color:#ccc;margin-bottom:30px}
-.btn{display:inline-block;background:#c6a66b;color:#111;padding:14px 28px;text-decoration:none;font-weight:bold;border:0;cursor:pointer}
-section{padding:65px 7%}
+nav a{color:white;text-decoration:none;margin-left:18px;font-size:13px}
+.hero{background:#171717;color:white;padding:85px 15px;text-align:center}
+.hero p{color:#c6a66b;letter-spacing:4px}
+.hero h1{font-size:clamp(38px,7vw,70px);margin:20px 0}
+.hero h3{color:#ccc;font-weight:normal}
+.btn{display:inline-block;background:#c6a66b;color:#111;padding:14px 25px;text-decoration:none;border:0;font-weight:bold;cursor:pointer}
+section{padding:60px 7%}
 .heading{text-align:center;margin-bottom:35px}
-.heading h2{font-size:30px;margin-bottom:10px}
-.heading p{color:#777}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:25px}
-.card{background:white;padding-bottom:20px;text-align:center}
-.card img{width:100%;height:260px;object-fit:cover;background:#eee}
-.card h3{margin:17px 0 8px}
-.price{color:#9b7842;font-weight:bold;margin-bottom:15px}
-.card button{background:#171717;color:white;border:0;padding:12px 22px;cursor:pointer}
-.card button:hover{background:#9b7842}
-.about{background:#eee;text-align:center}
-.about p{max-width:650px;margin:15px auto;line-height:1.8;color:#555}
-.cart{position:fixed;bottom:20px;right:20px;background:#c6a66b;color:#111;padding:15px 22px;border:0;font-weight:bold;cursor:pointer;z-index:5}
-footer{background:#111;color:#ccc;text-align:center;padding:35px 15px;line-height:2}
+.heading h2{font-size:30px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px}
+.card{background:white;text-align:center;padding-bottom:22px}
+.card img{width:100%;height:250px;object-fit:cover}
+.card h3{margin:18px 5px 8px}
+.price{color:#987543;font-weight:bold;margin:12px}
+.card button{background:#171717;color:white;padding:12px 22px;border:0;cursor:pointer}
+.card button:hover{background:#987543}
+.about{background:#eee;text-align:center;line-height:1.8}
+.cart{position:fixed;bottom:20px;right:20px;background:#c6a66b;padding:16px 22px;border:0;font-weight:bold;cursor:pointer;z-index:5}
+footer{background:#111;color:#ccc;text-align:center;padding:35px;line-height:2}
 footer strong{color:#c6a66b}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;overflow:auto;padding:20px}
+.modal-box{background:white;max-width:480px;margin:30px auto;padding:25px;border-radius:5px}
+.modal-box h2{margin-top:0}
+.modal-box label{display:block;font-size:13px;font-weight:bold;margin-top:14px}
+.modal-box input,.modal-box textarea,.modal-box select{width:100%;padding:12px;margin-top:6px;border:1px solid #ccc;border-radius:3px;font-size:15px}
+.modal-box textarea{height:85px;resize:vertical}
+.modal-actions{display:flex;gap:10px;margin-top:20px}
+.modal-actions button{flex:1;padding:14px;border:0;cursor:pointer;font-weight:bold}
+.cancel{background:#eee}
+.submit{background:#c6a66b;color:#111}
+#orderSummary{background:#f4f1eb;padding:12px;margin-top:15px;line-height:1.7}
 @media(max-width:600px){
-header{padding:18px 5%;flex-wrap:wrap;gap:15px}
-nav a{margin-left:10px;font-size:12px}
-.hero{padding:70px 5%}
+header{padding:18px 5%;flex-wrap:wrap;gap:12px}
+nav a{margin-left:10px}
 }
 </style>
 </head>
@@ -53,7 +60,7 @@ nav a{margin-left:10px;font-size:12px}
 
 <div class="hero" id="home">
 <p>THE ART OF EVERYDAY STYLE</p>
-<h1> ELEVATE YOUR STYLE.</h1>
+<h1>ELEVATE YOUR STYLE.</h1>
 <h3>Premium accessories. Timeless confidence.</h3>
 <a class="btn" href="#shop">EXPLORE COLLECTION</a>
 </div>
@@ -65,7 +72,6 @@ nav a{margin-left:10px;font-size:12px}
 </div>
 
 <div class="products">
-
 <div class="card">
 <img src="https://images.unsplash.com/photo-1627123424574-724758594e93?w=600" alt="Leather wallet">
 <h3>Classic Leather Wallet</h3>
@@ -93,12 +99,11 @@ nav a{margin-left:10px;font-size:12px}
 <div class="price">Rs. 799</div>
 <button onclick="add('Minimal Bracelet',799)">ADD TO CART</button>
 </div>
-
 </div>
 </section>
 
 <section class="about" id="about">
-<div class="heading"><h2>ABOUT KROZ</h2></div>
+<h2>ABOUT KROZ</h2>
 <p>KROZ is all about confidence, simplicity and timeless style. Discover carefully selected men's accessories designed to make everyday style stand out.</p>
 </section>
 
@@ -111,21 +116,114 @@ nav a{margin-left:10px;font-size:12px}
 
 <button class="cart" onclick="checkout()">CART (<span id="count">0</span>)</button>
 
+<div class="modal" id="checkoutModal">
+<div class="modal-box">
+<h2>Complete Your Order</h2>
+<p>Please enter your delivery details.</p>
+
+<form id="orderForm">
+<label>Full Name *</label>
+<input id="customerName" required placeholder="Your full name">
+
+<label>Phone Number *</label>
+<input id="customerPhone" type="tel" required placeholder="03XXXXXXXXX" pattern="03[0-9]{9}">
+
+<label>Delivery Address *</label>
+<textarea id="customerAddress" required placeholder="House, street, city and area"></textarea>
+
+<label>Payment Method</label>
+<select id="payment">
+<option>Cash on Delivery (COD)</option>
+</select>
+
+<div id="orderSummary"></div>
+
+<div class="modal-actions">
+<button type="button" class="cancel" onclick="closeCheckout()">CANCEL</button>
+<button type="submit" class="submit">ORDER ON WHATSAPP</button>
+</div>
+</form>
+</div>
+</div>
+
 <script>
-let cart=[];
+const WHATSAPP_NUMBER = "923446236646";
+let cart = [];
+
 function add(name,price){
-cart.push({name,price});
-document.getElementById('count').textContent=cart.length;
-alert(name+' added to cart!');
+const existing = cart.find(item=>item.name===name);
+if(existing){
+existing.qty++;
+}else{
+cart.push({name,price,qty:1});
 }
+updateCart();
+alert(name+" added to your cart!");
+}
+
+function updateCart(){
+const count = cart.reduce((sum,item)=>sum+item.qty,0);
+document.getElementById("count").textContent=count;
+}
+
 function checkout(){
-if(!cart.length){alert('Your cart is empty!');return;}
-let total=cart.reduce((sum,item)=>sum+item.price,0);
-let message='Hello KROZ! I want to order:\n';
-cart.forEach(item=>message+=item.name+' - Rs. '+item.price+'\n');
-message+='Total: Rs. '+total;
-alert(message+'\n\nWhatsApp ordering will be activated in the next step.');
+if(cart.length===0){
+alert("Your cart is empty!");
+return;
 }
+
+const total=cart.reduce((sum,item)=>sum+item.price*item.qty,0);
+
+let summary="<strong>Order Summary</strong><br>";
+cart.forEach(item=>{
+summary+=item.name+" x "+item.qty+" = Rs. "+(item.price*item.qty).toLocaleString("en-PK")+"<br>";
+});
+summary+="<hr><strong>Total: Rs. "+total.toLocaleString("en-PK")+"</strong>";
+
+document.getElementById("orderSummary").innerHTML=summary;
+document.getElementById("checkoutModal").style.display="block";
+}
+
+function closeCheckout(){
+document.getElementById("checkoutModal").style.display="none";
+}
+
+document.getElementById("orderForm").addEventListener("submit",function(event){
+event.preventDefault();
+
+if(cart.length===0)return;
+
+const name=document.getElementById("customerName").value.trim();
+const phone=document.getElementById("customerPhone").value.trim();
+const address=document.getElementById("customerAddress").value.trim();
+const payment=document.getElementById("payment").value;
+
+const total=cart.reduce((sum,item)=>sum+item.price*item.qty,0);
+
+let message="NEW ORDER - KROZ\n\n";
+message+="Customer: "+name+"\n";
+message+="Phone: "+phone+"\n";
+message+="Address: "+address+"\n\n";
+message+="PRODUCTS:\n";
+
+cart.forEach(item=>{
+message+=item.name+" x "+item.qty+" = Rs. "+(item.price*item.qty)+"\n";
+});
+
+message+="\nTotal: Rs. "+total+"\n";
+message+="Payment: "+payment+"\n\n";
+message+="Please confirm my order.";
+
+const whatsappURL="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message);
+
+window.open(whatsappURL,"_blank");
+
+});
+
+document.getElementById("checkoutModal").addEventListener("click",function(event){
+if(event.target===this)closeCheckout();
+});
 </script>
+
 </body>
 </html>
