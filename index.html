@@ -26,6 +26,29 @@
 .modal{display:none;position:fixed;inset:0;z-index:50;background:#0009;align-items:center;justify-content:center;padding:15px}.modal.show{display:flex}.modal-box{width:min(550px,100%);max-height:92vh;overflow:auto;background:var(--paper);padding:27px;border-radius:9px}.modal-top{display:flex;align-items:center;justify-content:space-between}.modal-top h2{font:29px var(--serif);margin:0}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:20px 0}.field.full{grid-column:1/-1}.field label{display:block;font-size:9px;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;padding:12px;border:1px solid var(--line);background:white;font-size:12px;outline:none}.field textarea{min-height:75px;resize:vertical}.summary{background:#eee9df;padding:13px;font-size:11px;line-height:1.8;margin:15px 0}.modal .btn{width:100%;border-radius:25px}.note{font-size:10px;line-height:1.6;color:var(--muted)}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,15px);background:#171815;color:#fff;padding:12px 18px;border-radius:30px;font-size:11px;opacity:0;pointer-events:none;transition:.2s;z-index:80}.toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:1050px){.product-grid{grid-template-columns:repeat(3,1fr)}.product-image{height:260px}.hero-feature{width:165px}.nav{gap:15px}}
 @media(max-width:700px){.utility{display:none}.header{height:72px;grid-template-columns:40px 1fr 80px;padding:0 5%}.hamb{display:block;border:0;background:none;font-size:21px}.nav{display:none;position:absolute;top:72px;left:0;right:0;padding:22px 6%;background:var(--cream);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:20px}.nav.open{display:flex}.logo{font-size:23px}.header-right{gap:10px}.header-right .account{display:none}.hero-wrap{padding:10px 3% 0}.hero{min-height:540px;background-position:58% center;align-items:flex-start}.hero:before{background:linear-gradient(90deg,#2b1b13d9,#2b1b1366 70%,#2b1b1322)}.hero-copy{padding:65px 7%;max-width:90%}.hero h1{font-size:54px}.hero p{font-size:12px}.hero-feature{width:125px;right:12px;bottom:12px;padding:8px}.hero-feature img{height:85px}.hero-feature strong{font-size:13px}.hero-feature span{font-size:10px}.marquee{gap:15px;font-size:7px;letter-spacing:1px;flex-wrap:wrap}.section{padding:58px 4%}.section-title h2{font-size:37px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product-image{height:auto;aspect-ratio:1/1.12}.quick{opacity:1;transform:none;bottom:7px;left:7px;right:7px;padding:9px;font-size:9px}.product h3{font-size:12px}.category-row{grid-template-columns:repeat(2,1fr);gap:10px}.category-card{height:210px}.category-card h3{font-size:22px}.story{grid-template-columns:1fr}.story-photo{min-height:290px}.story-copy{padding:48px 8%}.story-copy h2{font-size:40px}.newsletter h2{font-size:34px}.footer-grid{grid-template-columns:1fr 1fr;gap:25px 18px}.footer-grid>div:first-child{grid-column:1/-1}.copyright{flex-direction:column;gap:8px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+
+.product-detail{position:fixed;inset:0;z-index:55;background:#0009;display:none;align-items:center;justify-content:center;padding:22px;overflow:auto}
+.product-detail.show{display:flex}
+.detail-box{width:min(940px,100%);max-height:92vh;overflow:auto;background:var(--paper);border-radius:10px;display:grid;grid-template-columns:1.05fr .95fr;position:relative}
+.detail-photo{min-height:520px;background:#fff;position:relative}
+.detail-photo img{width:100%;height:100%;max-height:680px;object-fit:cover;display:block}
+.detail-copy{padding:58px 8% 42px;display:flex;flex-direction:column;align-items:flex-start}
+.detail-kicker{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--green);font-weight:700}
+.detail-copy h2{font:500 clamp(30px,4vw,45px)/1.1 var(--serif);margin:14px 0}
+.detail-price{font-size:18px;font-weight:700;margin-bottom:20px}
+.detail-description{font-size:13px;line-height:1.9;color:#6d6b63;margin:0 0 24px}
+.detail-label{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;font-weight:700;margin:8px 0}
+.detail-swatches{display:flex;gap:10px;margin:5px 0 22px}
+.detail-swatches .swatch{width:19px;height:19px}
+.detail-quantity{display:flex;align-items:center;border:1px solid var(--line);margin:5px 0 20px}
+.detail-quantity button{border:0;background:transparent;width:38px;height:38px;font-size:18px}
+.detail-quantity span{min-width:30px;text-align:center;font-size:12px}
+.detail-copy .btn{width:100%;border-radius:25px}
+.detail-close{position:absolute;right:15px;top:12px;z-index:2;border:0;background:#fff;border-radius:50%;width:38px;height:38px;font-size:23px;box-shadow:0 2px 12px #0001}
+.product{cursor:pointer}
+.product:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+@media(max-width:700px){.detail-box{grid-template-columns:1fr;max-height:94vh}.detail-photo{min-height:0;height:310px}.detail-copy{padding:28px 7% 30px}.product-detail{padding:10px}}
+
 </style>
 </head>
 <body>
@@ -58,7 +81,27 @@
 <div class="overlay" id="overlay"></div><aside class="drawer" id="drawer"><div class="drawer-head"><h3>Your bag</h3><button class="close" id="cartClose">×</button></div><div class="cart-items" id="cartItems"></div><div class="drawer-foot"><div class="subtotal"><span>Subtotal</span><span id="subtotal">Rs. 0</span></div><button class="btn" id="checkoutOpen">Continue to checkout ↗</button><p class="note">Delivery charges will be confirmed by KROZ before dispatch.</p></div></aside>
 <div class="modal" id="checkoutModal"><div class="modal-box"><div class="modal-top"><h2>Delivery details</h2><button class="close" id="checkoutClose">×</button></div><p style="font-size:12px;color:var(--muted);line-height:1.7">Add your details. Your order will open in WhatsApp for confirmation by KROZ.</p><form id="checkoutForm"><div class="form-grid">
 <div class="field"><label for="custName">Full name *</label><input id="custName" required autocomplete="name"></div><div class="field"><label for="custPhone">Mobile number *</label><input id="custPhone" required type="tel" pattern="03[0-9]{9}" placeholder="03XXXXXXXXX"></div>
-<div class="field full"><label for="custAddress">Complete address *</label><textarea id="custAddress" required placeholder="House, street, area"></textarea></div><div class="field"><label for="custCity">City *</label><input id="custCity" required></div><div class="field"><label>Payment</label><select disabled><option>Cash on Delivery</option></select></div></div><div class="summary" id="summary"></div><button class="btn" type="submit">Send order on WhatsApp ↗</button><p class="note">WhatsApp opens with your order message. Press Send in WhatsApp to submit your order. This website does not collect online payments.</p></form></div></div><div class="toast" id="toast"></div>
+<div class="field full"><label for="custAddress">Complete address *</label><textarea id="custAddress" required placeholder="House, street, area"></textarea></div><div class="field"><label for="custCity">City *</label><input id="custCity" required></div><div class="field"><label>Payment</label><select disabled><option>Cash on Delivery</option></select></div></div><div class="summary" id="summary"></div><button class="btn" type="submit">Send order on WhatsApp ↗</button><p class="note">WhatsApp opens with your order message. Press Send in WhatsApp to submit your order. This website does not collect online payments.</p></form></div></div>
+<div class="product-detail" id="productDetail" aria-hidden="true">
+  <div class="detail-box" role="dialog" aria-modal="true" aria-labelledby="detailName">
+    <button class="detail-close" id="detailClose" aria-label="Close product page">×</button>
+    <div class="detail-photo"><img id="detailImage" src="" alt=""></div>
+    <div class="detail-copy">
+      <span class="detail-kicker" id="detailCategory">KROZ COLLECTION</span>
+      <h2 id="detailName"></h2>
+      <div class="detail-price" id="detailPrice"></div>
+      <p class="detail-description" id="detailDescription"></p>
+      <div class="detail-label">Available colours</div>
+      <div class="detail-swatches" id="detailSwatches"></div>
+      <div class="detail-label">Quantity</div>
+      <div class="detail-quantity"><button type="button" id="detailMinus">−</button><span id="detailQty">1</span><button type="button" id="detailPlus">+</button></div>
+      <button class="btn" type="button" id="detailAdd">Add to bag</button>
+      <p class="note">Cash on Delivery available. Delivery charges will be confirmed before dispatch.</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
 <script>
 const WHATSAPP="923446236646";
 const products=[
@@ -72,11 +115,42 @@ const products=[
 {id:"a1",name:"Everyday Accessory Set",cat:"Accessories",price:1899,image:"https://images.unsplash.com/photo-1490367532201-b9bc1dc483f6?auto=format&fit=crop&w=850&q=85",tag:"New",tab:"new",colors:["#bda27b","#777"]},
 {id:"s2",name:"Modern Square Shades",cat:"Sunglasses",price:1299,image:"https://images.unsplash.com/photo-1508296695146-257a814070b4?auto=format&fit=crop&w=850&q=85",tag:"New",tab:"new",colors:["#333","#8b705a"]}
 ];
+products.forEach(p=>{
+  p.description = `A thoughtfully selected ${p.name.toLowerCase()} designed to bring a refined finish to your everyday look. A versatile addition to the modern man's accessories collection.`;
+});
 let cart=[],activeTab="best",activeCategory="All";
 const money=n=>"Rs. "+n.toLocaleString("en-PK");
-function renderProducts(){let items=products.filter(p=>(activeCategory==="All"||p.cat===activeCategory)&&(activeTab==="all"||p.tab===activeTab));document.getElementById("productGrid").innerHTML=items.map(p=>`<article class="product"><div class="product-image"><img loading="lazy" src="${p.image}" alt="${p.name}"><span class="tag">${p.tag}</span><button class="quick" data-add="${p.id}">Add to bag +</button></div><div class="swatches">${p.colors.map(c=>`<i class="swatch" style="background:${c}"></i>`).join("")}</div><h3>${p.name}</h3><div class="price">${money(p.price)}</div></article>`).join("");document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>add(b.dataset.add))}
+function renderProducts(){let items=products.filter(p=>(activeCategory==="All"||p.cat===activeCategory)&&(activeTab==="all"||p.tab===activeTab));document.getElementById("productGrid").innerHTML=items.map(p=>`<article class="product" data-product="${p.id}" tabindex="0" role="button" aria-label="View ${p.name}"><div class="product-image"><img loading="lazy" src="${p.image}" alt="${p.name}"><span class="tag">${p.tag}</span><button class="quick" data-add="${p.id}" type="button">Add to bag +</button></div><div class="swatches">${p.colors.map(c=>`<i class="swatch" style="background:${c}"></i>`).join("")}</div><h3>${p.name}</h3><div class="price">${money(p.price)}</div></article>`).join("");document.querySelectorAll("[data-product]").forEach(card=>{card.onclick=()=>openProduct(card.dataset.product);card.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openProduct(card.dataset.product)}}});document.querySelectorAll("[data-add]").forEach(b=>b.onclick=e=>{e.stopPropagation();add(b.dataset.add)})}
 function toast(t){let e=document.getElementById("toast");e.textContent=t;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),2200)}
 function add(id){let p=products.find(x=>x.id===id),i=cart.find(x=>x.id===id);if(i)i.qty++;else cart.push({...p,qty:1});renderCart();toast(p.name+" added to bag")}
+
+let selectedProduct=null,detailQuantity=1;
+function openProduct(id){
+  selectedProduct=products.find(p=>p.id===id);if(!selectedProduct)return;
+  detailQuantity=1;
+  document.getElementById("detailImage").src=selectedProduct.image;
+  document.getElementById("detailImage").alt=selectedProduct.name;
+  document.getElementById("detailCategory").textContent=selectedProduct.cat+" / KROZ COLLECTION";
+  document.getElementById("detailName").textContent=selectedProduct.name;
+  document.getElementById("detailPrice").textContent=money(selectedProduct.price);
+  document.getElementById("detailDescription").textContent=selectedProduct.description;
+  document.getElementById("detailSwatches").innerHTML=selectedProduct.colors.map(c=>`<i class="swatch" style="background:${c}" title="Available colour"></i>`).join("");
+  document.getElementById("detailQty").textContent=detailQuantity;
+  document.getElementById("productDetail").classList.add("show");
+  document.getElementById("productDetail").setAttribute("aria-hidden","false");
+  document.body.style.overflow="hidden";
+}
+function closeProduct(){
+  document.getElementById("productDetail").classList.remove("show");
+  document.getElementById("productDetail").setAttribute("aria-hidden","true");
+  document.body.style.overflow="";
+}
+document.getElementById("detailClose").onclick=closeProduct;
+document.getElementById("productDetail").onclick=e=>{if(e.target.id==="productDetail")closeProduct()};
+document.getElementById("detailMinus").onclick=()=>{detailQuantity=Math.max(1,detailQuantity-1);document.getElementById("detailQty").textContent=detailQuantity};
+document.getElementById("detailPlus").onclick=()=>{detailQuantity++;document.getElementById("detailQty").textContent=detailQuantity};
+document.getElementById("detailAdd").onclick=()=>{if(!selectedProduct)return;for(let i=0;i<detailQuantity;i++)add(selectedProduct.id);closeProduct();openCart()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeProduct()});
 function renderCart(){document.getElementById("cartCount").textContent=cart.reduce((a,x)=>a+x.qty,0);document.getElementById("subtotal").textContent=money(cart.reduce((a,x)=>a+x.price*x.qty,0));let el=document.getElementById("cartItems");if(!cart.length){el.innerHTML='<div class="empty">Your bag is empty.<br><br><a href="#shop">Explore the collection ↗</a></div>';return}el.innerHTML=cart.map(x=>`<div class="cart-item"><img src="${x.image}" alt=""><div><h4>${x.name}</h4><small>${money(x.price)}</small><div class="qty"><button data-dec="${x.id}">−</button>${x.qty}<button data-inc="${x.id}">+</button></div></div><button class="remove" data-rem="${x.id}">REMOVE</button></div>`).join("");el.querySelectorAll("[data-dec]").forEach(b=>b.onclick=()=>qty(b.dataset.dec,-1));el.querySelectorAll("[data-inc]").forEach(b=>b.onclick=()=>qty(b.dataset.inc,1));el.querySelectorAll("[data-rem]").forEach(b=>b.onclick=()=>{cart=cart.filter(x=>x.id!==b.dataset.rem);renderCart()})}
 function qty(id,d){let x=cart.find(p=>p.id===id);if(!x)return;x.qty+=d;if(x.qty<1)cart=cart.filter(p=>p.id!==id);renderCart()}
 function openCart(){document.getElementById("drawer").classList.add("open");document.getElementById("overlay").classList.add("show")}function closeCart(){document.getElementById("drawer").classList.remove("open");document.getElementById("overlay").classList.remove("show")}
